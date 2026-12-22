@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unlock $100 Speechmatics Credits — @_mercyar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#f7f5ef;color:#111;min-height:100vh}
+.wrap{max-width:720px;margin:auto;padding:28px 20px 80px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.pill{border:1px solid #ddd;border-radius:999px;padding:8px 16px;color:#666;background:#fff;font-size:14px}
+h1{font-size:clamp(38px,7vw,64px);line-height:.98;letter-spacing:-.04em;margin:32px 0 16px}
+.sub{font-size:18px;line-height:1.45;color:#555;margin-bottom:8px}
+.card{background:#fff;border:1px solid #e7e2d8;border-radius:28px;padding:28px;margin-top:24px;box-shadow:0 16px 40px rgba(0,0,0,.06)}
+.bars{display:flex;gap:8px;margin-bottom:8px}
+.bar{height:5px;flex:1;border-radius:99px;background:#e8e4da}
+.bar.on{background:#111}
+.step{letter-spacing:.12em;color:#777;font-weight:700;margin:20px 0 6px;font-size:13px}
+h2{font-size:30px;margin:0 0 10px;letter-spacing:-.03em}
+p{color:#555;font-size:16px;line-height:1.5}
+input{width:100%;padding:16px;border:1px solid #ddd;border-radius:14px;font-size:16px;margin-top:12px}
+button,a.btn{display:block;width:100%;text-align:center;background:#111;color:#fff;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer;margin-top:14px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.ok{display:none;background:#e9f7ee;color:#16713a;padding:10px 14px;border-radius:999px;font-weight:700;width:max-content;margin:12px 0;font-size:14px}
+.err{color:#c0392b;font-weight:600;font-size:14px;margin-top:8px;min-height:20px}
+.hidden{display:none}
+.reward{border:1px solid #eee;border-radius:18px;padding:18px;margin-top:16px;background:#fafafa}
+.reward b{font-size:18px;display:block;margin-bottom:6px}
+.reward a{color:#111;font-weight:800;word-break:break-all;font-size:16px}
+.note{font-size:13px;color:#777;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <b>𝕏 @_mercyar</b>
+    <span class="pill">free drop</span>
+  </div>
+  <h1>unlock $100<br>Speechmatics credits.</h1>
+  <p class="sub">Paste any @_mercyar post link and follow on X to get the link.</p>
+
+  <div class="card">
+    <div class="bars">
+      <div class="bar on" id="b1"></div>
+      <div class="bar" id="b2"></div>
+      <div class="bar" id="b3"></div>
+    </div>
+
+    <!-- Step 1 -->
+    <section id="s1">
+      <div class="step">STEP 1 OF 3</div>
+      <h2>drop a post link</h2>
+      <p>Paste any post link from @_mercyar.</p>
+      <a class="btn" href="https://x.com/_mercyar" target="_blank" rel="noopener">open @_mercyar profile, pick a post</a>
+      <p class="note">Copy the link of any post, then paste it below.</p>
+      <input id="link" type="url" placeholder="https://x.com/_mercyar/status/...">
+      <div class="err" id="e1"></div>
+      <button onclick="step1()">continue</button>
+    </section>
+
+    <!-- Step 2 -->
+    <section id="s2" class="hidden">
+      <div class="step">STEP 2 OF 3</div>
+      <h2>follow @_mercyar</h2>
+      <p>Tap follow, then come back to this tab.</p>
+      <div class="ok" id="ok1">✓ post link added</div>
+      <a class="btn" href="https://x.com/intent/follow?screen_name=_mercyar" target="_blank" rel="noopener" onclick="followed=true">follow @_mercyar on X</a>
+      <button id="done" disabled onclick="step2()">i followed, unlock</button>
+      <p class="note">The button unlocks after you open the follow page and return.</p>
+    </section>
+
+    <!-- Step 3 -->
+    <section id="s3" class="hidden">
+      <div class="step">STEP 3 OF 3</div>
+      <h2>unlocked</h2>
+      <p>Your link is ready.</p>
+      <div class="reward">
+        <b>Speechmatics — $100 free credits</b>
+        <p>Speechmatics gives new users $100 worth of credits to experiment with its speech AI API.</p>
+        <a href="https://www.speechmatics.com/" target="_blank" rel="noopener">https://www.speechmatics.com/</a>
+      </div>
+      <p class="note">Save this page. More free AI drops on @_mercyar.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+let followed = false;
+
+function show(n) {
+  [1,2,3].forEach(i => {
+    document.getElementById('s'+i).classList.toggle('hidden', i !== n);
+    document.getElementById('b'+i).classList.toggle('on', i <= n);
+  });
+}
+
+function step1() {
+  const v = document.getElementById('link').value.trim();
+  const valid = /^https:\/\/(x\.com|twitter\.com)\/_mercyar\/status\/\d+/i.test(v);
+  if (!valid) {
+    document.getElementById('e1').textContent = 'Paste a valid @_mercyar post link first.';
+    return;
+  }
+  document.getElementById('e1').textContent = '';
+  document.getElementById('ok1').style.display = 'block';
+  show(2);
+}
+
+window.addEventListener('focus', () => {
+  if (followed) document.getElementById('done').disabled = false;
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && followed) document.getElementById('done').disabled = false;
+});
+
+function step2() {
+  show(3);
+}
+</script>
+</body>
+</html>
